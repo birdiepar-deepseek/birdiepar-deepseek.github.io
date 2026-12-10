@@ -1,0 +1,727 @@
+/* Equity Research collection and report */
+.equity-research {
+  --er-paper: var(--site-warm-paper);
+  --er-card: var(--site-warm-card);
+  --er-rule: var(--site-warm-line);
+  --er-ink: #202c37;
+  --er-muted: #535e63;
+  --er-gold: #7a5c32;
+  --er-navy: #2e4559;
+  --er-teal: #507369;
+  --er-bronze: #987344;
+  --er-tint: #ebe5d9;
+  --er-gutter: clamp(18px, 4vw, 56px);
+  background: var(--er-paper);
+  color: var(--er-ink);
+}
+
+.equity-research .er-shell {
+  width: min(100% - 2 * var(--er-gutter), 1200px);
+  margin-inline: auto;
+  padding-block: clamp(34px, 5vw, 68px) clamp(56px, 7vw, 94px);
+}
+
+.equity-research .er-shell > article {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.equity-research .er-masthead {
+  padding-bottom: clamp(22px, 4vw, 40px);
+  border-bottom: 1px solid var(--er-rule);
+}
+
+.equity-research .er-masthead h1 {
+  margin: 0;
+  color: var(--er-ink);
+  font: 400 clamp(2.65rem, 5.5vw, 5.1rem)/1.03 var(--site-serif);
+  letter-spacing: -.038em;
+  text-wrap: balance;
+}
+
+.equity-research .er-kicker,
+.equity-research .er-section-label,
+.equity-research .er-meta dt,
+.equity-research .er-key-title,
+.equity-research .er-contents h2 {
+  margin: 0;
+  color: var(--er-gold);
+  font: 750 .75rem/1.4 Inter, ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+.equity-research .er-text-link {
+  color: var(--accent-dark);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.equity-research :is(.er-text-link, .er-contents a, .er-prose a):hover {
+  color: var(--er-gold);
+}
+
+.equity-research :is(a, [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--accent-dark);
+  outline-offset: 3px;
+}
+
+.equity-research :is(.er-prose, .er-index) [id],
+.equity-research #report-contents {
+  scroll-margin-top: 7.5rem;
+}
+
+.equity-research footer span {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Collection */
+.equity-research .er-index .er-masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: .75rem 2rem;
+}
+
+.equity-research .er-index-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(26px, 5vw, 68px);
+  padding-block: clamp(28px, 5vw, 60px);
+}
+
+.equity-research .er-index h2 {
+  margin: 0 0 .9rem;
+  color: var(--er-ink);
+  font: 400 clamp(1.8rem, 3vw, 2.65rem)/1.12 var(--site-serif);
+  letter-spacing: -.025em;
+}
+
+.equity-research .er-program p,
+.equity-research .er-method p {
+  max-width: 68ch;
+  margin: 0 0 .95em;
+  font: 400 clamp(1.08rem, 1.35vw, 1.24rem)/1.64 var(--site-serif);
+}
+
+.equity-research .er-program p:first-of-type {
+  font-size: clamp(1.2rem, 1.7vw, 1.44rem);
+  line-height: 1.52;
+}
+
+.equity-research .er-card {
+  padding: clamp(19px, 3.1vw, 37px);
+  border: 1px solid var(--er-rule);
+  border-top: 3px solid var(--er-navy);
+  border-radius: 0;
+  background: var(--er-card);
+  box-shadow: none;
+}
+
+.equity-research .er-card + .er-card {
+  margin-top: 1rem;
+}
+
+.equity-research .er-card h3 {
+  margin: .6rem 0 .55rem;
+  font: 400 clamp(1.65rem, 2.75vw, 2.42rem)/1.13 var(--site-serif);
+  letter-spacing: -.022em;
+}
+
+.equity-research .er-card h3 a {
+  text-decoration: none;
+}
+
+.equity-research .er-card h3 a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: .13em;
+}
+
+.equity-research .er-card p:not(.er-kicker) {
+  margin: 0 0 .8rem;
+  color: var(--er-muted);
+}
+
+.equity-research .er-card .er-card-date {
+  font-size: .82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.equity-research .er-method {
+  padding-top: clamp(25px, 4vw, 42px);
+  border-top: 1px solid var(--er-rule);
+}
+
+.equity-research .er-method p:last-child {
+  color: var(--er-muted);
+  font-size: 1rem;
+}
+
+/* Report */
+.equity-research .er-breadcrumb {
+  display: inline-block;
+  margin-bottom: clamp(18px, 3vw, 34px);
+  font-size: .875rem;
+}
+
+.equity-research .er-report-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(275px, .44fr);
+  align-items: start;
+  gap: clamp(25px, 4.5vw, 60px);
+}
+
+.equity-research .er-report-title h1 {
+  font-size: clamp(2.45rem, 5vw, 4.55rem);
+}
+
+.equity-research .er-report-title .er-kicker {
+  margin-bottom: .85rem;
+}
+
+.equity-research .er-subtitle {
+  margin: .75rem 0 1.2rem;
+  max-width: 42ch;
+  color: var(--er-gold);
+  font: italic 400 clamp(1.21rem, 2.05vw, 1.7rem)/1.35 var(--site-serif);
+}
+
+.equity-research .er-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .8rem 1rem;
+  margin: 0 0 1.25rem;
+  padding: 1rem 0 0;
+  border-top: 1px solid var(--er-rule);
+}
+
+.equity-research .er-meta dt {
+  font-size: .68rem;
+}
+
+.equity-research .er-meta dd {
+  margin: .16rem 0 0;
+  font-size: .87rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.equity-research .er-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1.15rem;
+  font-size: .875rem;
+}
+
+.equity-research .er-request.button {
+  min-height: 44px;
+  border-radius: 2px;
+  background: var(--er-navy);
+  color: #fff;
+  font-size: inherit;
+}
+
+.equity-research .er-request.button:hover {
+  background: var(--er-ink);
+}
+
+.equity-research .er-key {
+  padding: clamp(16px, 2.1vw, 29px);
+  border: 1px solid var(--er-rule);
+  border-top: 3px solid var(--er-navy);
+  background: var(--er-card);
+}
+
+.equity-research .er-key dl {
+  display: grid;
+  gap: .85rem;
+  margin: .9rem 0 0;
+}
+
+.equity-research .er-key dl > div + div {
+  padding-top: .75rem;
+  border-top: 1px solid var(--er-rule);
+}
+
+.equity-research .er-key dt {
+  color: var(--er-muted);
+  font-size: .82rem;
+  line-height: 1.35;
+}
+
+.equity-research .er-key dd {
+  margin: .12rem 0 0;
+  font: 400 clamp(1.7rem, 3.3vw, 2.5rem)/1.1 var(--site-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.equity-research .er-reading {
+  display: grid;
+  grid-template-columns: minmax(12rem, .25fr) minmax(0, 1fr);
+  gap: clamp(22px, 4vw, 58px);
+  align-items: start;
+  padding-top: clamp(28px, 4vw, 49px);
+}
+
+.equity-research .er-contents {
+  display: block;
+  position: sticky;
+  top: 6rem;
+  max-height: calc(100vh - 7rem);
+  overflow-y: auto;
+  padding: .9rem .85rem .9rem 1rem;
+  border: 1px solid var(--er-rule);
+  border-left: 3px solid var(--er-navy);
+  background: var(--er-card);
+}
+
+.equity-research .er-contents ul {
+  display: grid;
+  gap: .08rem;
+  margin: .65rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.equity-research .er-contents a {
+  display: block;
+  padding: .32rem .1rem;
+  color: var(--er-ink);
+  font-size: .85rem;
+  line-height: 1.3;
+}
+
+.equity-research .er-contents a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+
+.equity-research .er-section + .er-section {
+  margin-top: clamp(33px, 5vw, 62px);
+  padding-top: clamp(25px, 4vw, 42px);
+  border-top: 1px solid var(--er-rule);
+}
+
+.equity-research .er-prose h2 {
+  margin: .25rem 0 .6em;
+  font: 400 clamp(1.85rem, 3.1vw, 2.8rem)/1.12 var(--site-serif);
+  letter-spacing: -.024em;
+}
+
+.equity-research .er-prose h3 {
+  margin: 1.5em 0 .45em;
+  font: 400 clamp(1.34rem, 2.15vw, 1.85rem)/1.22 var(--site-serif);
+}
+
+.equity-research .er-prose p:not(.er-section-label, .er-table-note) {
+  max-width: 72ch;
+  margin: 0 0 .83em;
+  color: var(--er-ink);
+  font: 400 clamp(1.08rem, 1.35vw, 1.24rem)/1.68 var(--site-serif);
+}
+
+.equity-research .er-prose a,
+.equity-research .er-key a {
+  color: var(--accent-dark);
+  text-underline-offset: .17em;
+  overflow-wrap: anywhere;
+}
+
+.equity-research .er-citation {
+  color: var(--accent-dark);
+  font: 680 .8em/1.2 Inter, ui-sans-serif, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.equity-research .er-citation a {
+  white-space: nowrap;
+}
+
+.equity-research .er-disposition {
+  margin: 1.3rem 0 1rem;
+  padding: .8rem 1rem;
+  border-left: 3px solid var(--er-teal);
+  background: var(--er-card);
+}
+
+.equity-research .er-disposition p:last-child {
+  margin-bottom: 0;
+}
+
+.equity-research .er-sources {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.equity-research .er-sources li {
+  padding: .58rem .45rem;
+  border-bottom: 1px solid var(--er-rule);
+}
+
+.equity-research .er-sources li:target {
+  background: #eee3cd;
+  box-shadow: inset 3px 0 var(--er-bronze);
+}
+
+.equity-research .er-prose .er-sources p {
+  margin: 0;
+  font-size: 1.06rem;
+  line-height: 1.5;
+}
+
+/* Financial tables */
+.equity-research .er-table-hint { display: none; }
+
+.equity-research .er-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 1.25rem 0 .85rem;
+  border: 1px solid var(--er-rule);
+  background: var(--er-card);
+}
+
+.equity-research .er-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: var(--er-ink);
+  font-size: clamp(.81rem, 1.12vw, .94rem);
+  line-height: 1.42;
+}
+
+.equity-research .er-table.er-table-wide {
+  min-width: 36rem;
+}
+
+.equity-research .er-table.er-table-financial {
+  min-width: 45rem;
+}
+
+.equity-research .er-table caption {
+  padding: .7rem .8rem;
+  background: var(--er-navy);
+  color: #fff;
+  font-weight: 650;
+  text-align: left;
+}
+
+.equity-research .er-table th,
+.equity-research .er-table td {
+  padding: .67rem .78rem;
+  border-bottom: 1px solid var(--er-rule);
+  vertical-align: top;
+  text-align: left;
+}
+
+.equity-research .er-table thead th {
+  background: var(--er-tint);
+  font-weight: 720;
+}
+
+.equity-research .er-table th[scope="row"] {
+  font-weight: 650;
+}
+
+.equity-research .er-table tbody tr:nth-child(even) > * {
+  background: #f2ede4;
+}
+
+.equity-research .er-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.equity-research .er-table .er-numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.equity-research .er-table td.er-numeric {
+  white-space: nowrap;
+}
+
+.equity-research .er-table.er-table-financial .er-quarter {
+  border-left: 1px solid var(--er-rule);
+}
+
+.equity-research .er-table.er-table-financial tr > :first-child {
+  position: sticky;
+  left: 0;
+  width: 10.5rem;
+  background: var(--er-card);
+  box-shadow: 1px 0 var(--er-rule);
+}
+
+.equity-research .er-table.er-table-financial thead tr > :first-child {
+  background: var(--er-tint);
+}
+
+.equity-research .er-table.er-table-financial tbody tr:nth-child(even) > :first-child {
+  background: #f2ede4;
+}
+
+.equity-research .er-prose .er-table-note {
+  max-width: 85ch;
+  margin: .5rem 0 1.1rem;
+  color: var(--er-muted);
+  font-size: .84rem;
+  line-height: 1.5;
+}
+
+/* Static charts. Printed values carry the same information as the bars. */
+.equity-research .er-figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1rem;
+  margin: 1.35rem 0 1.75rem;
+}
+
+.equity-research .er-chart {
+  --chart-label: 3.75rem;
+  --chart-value: 3.15rem;
+  --chart-gap: .45rem;
+  --chart-grid: linear-gradient(to right, var(--er-rule) 1px, transparent 1px);
+  --chart-grid-size: 50% 100%;
+  min-width: 0;
+  margin: 1.2rem 0 1.5rem;
+  padding: clamp(13px, 2.1vw, 22px);
+  border: 1px solid var(--er-rule);
+  background: var(--er-card);
+  color: var(--er-ink);
+}
+
+.equity-research .er-figures .er-chart {
+  margin: 0;
+}
+
+.equity-research .er-chart figcaption {
+  display: grid;
+  gap: .15rem;
+  margin: 0 0 .75rem;
+}
+
+.equity-research .er-chart-name {
+  font: 400 clamp(1.16rem, 1.6vw, 1.45rem)/1.2 var(--site-serif);
+}
+
+.equity-research .er-chart-unit,
+.equity-research .er-chart-note {
+  color: var(--er-muted);
+  font-size: .75rem;
+  line-height: 1.42;
+}
+
+.equity-research .er-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem .85rem;
+  margin: 0 0 .67rem;
+  color: var(--er-muted);
+  font-size: .74rem;
+  line-height: 1.3;
+}
+
+.equity-research .er-chart-legend span {
+  display: inline-flex;
+  gap: .34rem;
+  align-items: center;
+}
+
+.equity-research .er-swatch {
+  width: .8rem;
+  height: .55rem;
+  background: var(--bar-color, var(--er-navy));
+}
+
+.equity-research .er-swatch.er-benchmark {
+  height: 0;
+  border-top: 2px dashed var(--er-bronze);
+  background: transparent;
+}
+
+.equity-research .er-series-b {
+  --bar-color: var(--er-teal);
+}
+
+.equity-research .er-series-c {
+  --bar-color: var(--er-bronze);
+}
+
+.equity-research .er-axis {
+  position: relative;
+  height: 1.05rem;
+  margin: 0 calc(var(--chart-value) + var(--chart-gap)) .25rem calc(var(--chart-label) + var(--chart-gap));
+  color: var(--er-muted);
+  font-size: .68rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.equity-research .er-axis span {
+  position: absolute;
+  left: var(--tick);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.equity-research .er-axis span:first-child { transform: none; }
+.equity-research .er-axis span:last-child { transform: translateX(-100%); }
+
+.equity-research .er-chart-data {
+  display: grid;
+  gap: .38rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.equity-research .er-chart-row {
+  display: grid;
+  grid-template-columns: var(--chart-label) minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--chart-gap);
+  font-size: .75rem;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+.equity-research .er-chart-row.is-quarter {
+  margin-top: .12rem;
+  padding-top: .47rem;
+  border-top: 1px dashed var(--er-rule);
+}
+
+.equity-research .er-chart-label {
+  font-weight: 650;
+}
+
+.equity-research .er-track-set {
+  display: grid;
+  gap: .17rem;
+}
+
+.equity-research .er-track-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--chart-value);
+  align-items: center;
+  column-gap: var(--chart-gap);
+}
+
+.equity-research .er-track {
+  position: relative;
+  height: .61rem;
+  border-right: 1px solid var(--er-rule);
+  background-image: var(--chart-grid);
+  background-size: var(--chart-grid-size);
+}
+
+.equity-research .er-track::before {
+  position: absolute;
+  inset-block: .06rem;
+  left: var(--bar-start, 0%);
+  width: var(--bar-width);
+  background: var(--bar-color, var(--er-navy));
+  content: "";
+}
+
+.equity-research .is-quarter .er-track::before {
+  border: 1px dashed var(--er-navy);
+  background: #dce1e2;
+}
+
+.equity-research .er-chart-scenarios {
+  --chart-label: 4.05rem;
+  --chart-value: 3.35rem;
+  --chart-grid: linear-gradient(to right, transparent calc(20% - .5px), var(--er-muted) 20%, transparent calc(20% + .5px));
+  --chart-grid-size: 100% 100%;
+}
+
+.equity-research .er-chart-scenarios .er-track::after {
+  position: absolute;
+  inset-block: 0;
+  left: 36%;
+  border-left: 1px dashed var(--er-gold);
+  content: "";
+}
+
+.equity-research .er-chart-scenarios .er-chart-data {
+  gap: .65rem;
+}
+
+.equity-research .er-chart-value {
+  text-align: right;
+}
+
+.equity-research .er-chart-note {
+  margin-top: .7rem;
+}
+
+.equity-research .er-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 1000px) {
+  .equity-research .er-figures { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 820px) {
+  .equity-research .er-index-grid,
+  .equity-research .er-report-header,
+  .equity-research .er-reading {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .equity-research .er-contents {
+    position: static;
+    max-height: none;
+  }
+
+  .equity-research .er-contents ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .12rem .7rem;
+  }
+}
+
+@media (max-width: 780px) {
+  .equity-research .site-header { position: static; }
+
+  .equity-research :is(.er-prose, .er-index) [id],
+  .equity-research #report-contents { scroll-margin-top: 1rem; }
+
+  .equity-research .er-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .equity-research .er-table.er-table-financial tr > :first-child {
+    min-width: 8.5rem;
+    max-width: 8.5rem;
+    width: 8.5rem;
+  }
+}
+
+@media (max-width: 620px) {
+  .equity-research .er-table-hint {
+    display: block;
+    margin-top: 1.15rem;
+    color: var(--er-muted);
+    font-size: .75rem;
+  }
+
+  .equity-research .er-table-hint + .er-table-scroll {
+    margin-top: .3rem;
+  }
+}
