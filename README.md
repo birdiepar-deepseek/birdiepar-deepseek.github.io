@@ -1,6 +1,8 @@
 # Precision Analytica Static Site
 
-Simple static website intended for GitHub Pages.
+Simple static website for `https://www.precisionanalytica.com/`.
+
+> **Hosting update (December 30, 2026):** Production hosting moved from GitHub Pages to **Cloudflare Workers Static Assets** (`precision-analytica-site`). GitHub (`main`) remains the canonical Git source of truth. See [`docs/CLOUDFLARE_DEPLOYMENT.md`](docs/CLOUDFLARE_DEPLOYMENT.md) for the Cloudflare worker configuration and future deploy steps.
 
 ## Codex Workflow
 

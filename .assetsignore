@@ -1,0 +1,14 @@
+.git/
+.cloudflare/
+.gitignore
+.assetsignore
+.nojekyll
+CNAME
+README.md
+cloudflare.config.ts
+package.json
+package-lock.json
+node_modules/
+content/
+docs/
+scripts/
